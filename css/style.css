@@ -1,0 +1,358 @@
+/* Täällä on projektin tyylit */
+@import url('https://fonts.googleapis.com/css2?family=Barlow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+    --teksti: #333333;
+    --tausta: #ffffff;
+    --teksti-valikko: #333333;
+    --bg-purple: #b5ffe0;
+    --highlight: #aaaaaa;
+    --bg-tausta: #cecece;
+    --pinta: #000000;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+/* Yleiskäyttöisiä tyylejä */
+
+
+/* Vertikaalinen keskittäminen */
+.v-center {
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+}
+
+/* Horisontaalinen oikea tasaus */
+.h-right {
+    position: absolute;
+    right: 1%;
+}
+
+.h-little-left {
+    position: absolute;
+    left: 6%;
+}
+
+/* listat */
+.listat {
+    margin: 3%;
+    padding: 0;
+}
+
+.listat > li {
+    list-style-type: none;
+}
+
+.listat > li > ul {
+    margin: 3%;
+    border-left: var(--highlight) solid 3px;
+}
+
+.listat > li > ul li {
+    padding: 0;
+    list-style-type: disc;
+}
+
+.listat2 {
+    margin: 3%;
+    border-left: var(--highlight) solid 3px;
+}
+
+.vali {
+    padding-top: 20px;
+}
+
+
+.content {
+    flex: 1 0 auto;
+}
+
+.footer {
+    flex-shrink: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Barlow', sans-serif;
+    background-color: var(--tausta);
+    color: var(--teksti);
+    display: flex;
+    flex-direction: column;
+
+}
+
+/* Header */
+
+header {
+    background-color: var(--bg-purple);
+    padding: 10px;
+    color: var(--teksti-vaalea);
+    height: 100px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    border-bottom: var(--highlight) solid 5px;
+}
+
+header .logoteksti {
+    font-family: 'Silkscreen';
+    float: left;
+    font-size: 1.5em;
+
+}
+
+header .logo{
+    float: left;
+    font-size: 2.5em;
+    
+}
+
+header .logo img {
+    height: 90px;
+    padding: px;
+    display: block;
+    float: left;
+}
+
+header nav a {
+    color: var(--teksti-valikko);
+    font-size: 1.5em;
+    display: inline-block;
+    text-decoration: none;
+    padding: 0.2em;
+  
+}
+
+header nav a:hover{
+    color: var(--teksti);
+    background-color: var(--highlight);
+}
+
+/* main-lohkon tyylit */
+main{
+    font-size: 1.5em;
+    line-height: 1.4em;
+    padding-top: 150px;
+    padding-bottom: 150px;
+    flex: 1 0 auto;
+}
+
+/* section-lohkon tyylit */
+section {
+    max-width: 1000px;
+    width: 70%;
+    margin: 20px auto;
+}
+
+/* table-lohkon tyylit */
+.taulukko-kehys {
+  overflow-x: auto;
+  background: var(--tausta);
+  border: 1px solid var(--teksti);
+  border-radius: 6px;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  padding: 15px 20px;
+  text-align: left;
+  background: var(--bg-purple);
+  color: var(--teksti);
+  font-weight: 600;
+  border-bottom: 1px solid var(--teksti);
+}
+
+tbody tr + tr {
+  border-top: 1px solid var(--teksti);
+}
+
+tbody th {
+  width: 180px;
+  padding: 20px 20px;
+  text-align: left;
+  vertical-align: top;
+  background: var(--bg-tausta);
+  color: var(--teksti);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 20px 20px;
+  vertical-align: top;
+}
+
+td ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+td li + li {
+  margin-top: 5px;
+}
+
+td li::marker {
+  color: var(--teksti);
+}
+
+
+footer {
+    height: 60px;
+    background-color: var(--bg-purple);
+    color: var(--teksti-vaalea);
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9em;
+    border-top: var(--highlight) solid 5px;
+
+}
+
+
+
+
+/* Mobiili-tyylit */
+@media only screen and (max-width: 800px){
+    /*
+    Asetetaan elementit allekain 100% leveydelle
+    */
+    header {
+        position: relative;
+        height: auto;
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+    }
+
+    header .logo,
+    header .logoteksti,
+    header nav {
+        position: static;
+        transform: none;
+        float: none;
+    }
+
+    header .logo {
+        order: 1;
+    }
+
+    header .logo img {
+        width: auto;
+        height: 50px;
+        float: none;
+    }
+
+    header .logoteksti {
+        order: 2;
+        flex: 1 1 150px;
+        font-size: 1.1em;
+        text-align: left;
+    
+    }
+
+    header nav,
+    header nav.v-center,
+    header nav.h-right {
+        top: auto;
+        order: 3;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 0.8em;
+    }
+
+    main {
+        font-size: 1.1em;
+        padding: 20px 0;
+    }
+
+    section {
+        width: 92%;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+
+    .listat,
+    .listat2 {
+        margin: 3% 0;
+    }
+    
+    
+    thead th,
+    tbody th,
+    tbody td {
+        padding: 10px;
+    }
+
+    tbody th {
+        width: 120px;
+        white-space: normal;
+    }
+
+    th {
+        font-size: 0.9;
+    } 
+    
+
+    td ul {
+        padding-left: 15px;
+    }
+    
+    footer {
+        height: auto;
+    }
+
+    .v-center, .h-right {
+        display: block;
+        position: relative;
+        transform: none;
+    }
+}
+
+@media only screen and (min-width: 801px) and (max-width: 1650px){
+
+
+    header {
+        height: 130px;
+    }
+
+    header .logoteksti {
+        top: 30%;
+        left: 120px;
+    }
+
+    header nav.h-right {
+        top: 72%;
+        left: 120px;
+        right: 1%;
+    }
+
+    main {
+        padding-top: 180px;
+    }
+}
